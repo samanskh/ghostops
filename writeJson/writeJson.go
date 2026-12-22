@@ -3,26 +3,39 @@ package writejson
 import (
 	"encoding/json"
 	"fmt"
-	"os"
-	// "path/filepath"
-
 	"ghostops/analyze"
+	"os"
+	"path/filepath"
 )
 
-func WriteJson(stats analyze.Stats, path string) error {
-	// path := filepath.Join(outDir, fileName)
-
-	f, err := os.Create(path)
+func WriteJson(stats analyze.Stats, path string, inputPath string) error {
+	input, err := os.Stat(inputPath)
 	if err != nil {
-		return fmt.Errorf("there was a problem with the path and file name you gave")
+		return err
 	}
-	defer f.Close()
+	output, err := os.Stat(path)
+	if err == nil && os.SameFile(input, output) {
+		return fmt.Errorf("output path %q points to the input log", path)
+	}
+	if err != nil && !os.IsNotExist(err) {
+		return err
+	}
+
+	f, err := os.CreateTemp(filepath.Dir(path), ".ghostops-*.tmp")
+	if err != nil {
+		return err
+	}
+	defer os.Remove(f.Name())
 
 	enc := json.NewEncoder(f)
 	enc.SetIndent("", "  ")
-
-	if err := enc.Encode(stats); err != nil {
-		return fmt.Errorf("encode stats: %w", err)
+	encodeErr := enc.Encode(stats)
+	closeErr := f.Close()
+	if encodeErr != nil {
+		return fmt.Errorf("encode stats: %w", encodeErr)
 	}
-	return nil
+	if closeErr != nil {
+		return closeErr
+	}
+	return os.Rename(f.Name(), path)
 }

@@ -2,16 +2,12 @@ package read
 
 import (
 	"bufio"
-	// "fmt"
+	"fmt"
 	"os"
-	// "ghostops/shared"
-	// "ghostops/parser"
-	"ghostops/shared"
-	"ghostops/keyword"
 )
 
 type LineAnalyzer interface {
-    Analyze(line string)
+	Analyze(line string)
 }
 
 func ReadFile(path string, analyzer LineAnalyzer) error {
@@ -19,21 +15,17 @@ func ReadFile(path string, analyzer LineAnalyzer) error {
 	if err != nil {
 		return err
 	}
-
 	defer f.Close()
-	shared.KeyWords = keyword.MakeTotalKeywords(shared.Incidents)
-	// stats := analyze.NewStats()
+
 	scanner := bufio.NewScanner(f)
 	scanner.Buffer(make([]byte, 0, 64*1024), 10*1024*1024)
+	lineNumber := 1
 	for scanner.Scan() {
-        line := scanner.Text()
-		analyzer.Analyze(line)
-		
-        // fmt.Println(line)
-    }
+		analyzer.Analyze(scanner.Text())
+		lineNumber++
+	}
 	if err := scanner.Err(); err != nil {
-        return err
-    }
-
-	return nil 
+		return fmt.Errorf("%s, line %d: %w", path, lineNumber, err)
+	}
+	return nil
 }

@@ -20,86 +20,403 @@
     "user-service": 1124
   },
   "IncidentStats": {
-    "DB_POOL_EXHAUSTED": {
-      "Count": 271,
-      "LogSeverity": {
-        "FATAL": 271
+    "DB_CONNECTION_FAILURE": {
+      "auth-service": {
+        "Count": 55,
+        "LogSeverity": {
+          "ERROR": 55
+        },
+        "Severity": "HIGH",
+        "StartTime": "2026-10-01T08:20:24Z",
+        "LastTime": "2026-10-06T14:03:00Z"
       },
-      "Severity": "CRITICAL",
-      "StartTime": "2026-10-01T00:52:07Z",
-      "LastTime": "2026-10-06T18:49:45Z"
+      "notification-service": {
+        "Count": 43,
+        "LogSeverity": {
+          "ERROR": 43
+        },
+        "Severity": "HIGH",
+        "StartTime": "2026-10-01T01:51:04Z",
+        "LastTime": "2026-10-06T16:45:55Z"
+      },
+      "order-service": {
+        "Count": 49,
+        "LogSeverity": {
+          "ERROR": 49
+        },
+        "Severity": "HIGH",
+        "StartTime": "2026-10-01T01:46:14Z",
+        "LastTime": "2026-10-06T16:34:44Z"
+      },
+      "user-service": {
+        "Count": 47,
+        "LogSeverity": {
+          "ERROR": 47
+        },
+        "Severity": "HIGH",
+        "StartTime": "2026-10-01T01:04:45Z",
+        "LastTime": "2026-10-06T16:45:17Z"
+      }
+    },
+    "DB_POOL_EXHAUSTED": {
+      "auth-service": {
+        "Count": 52,
+        "LogSeverity": {
+          "FATAL": 52
+        },
+        "Severity": "CRITICAL",
+        "StartTime": "2026-10-01T00:52:07Z",
+        "LastTime": "2026-10-06T18:49:45Z"
+      },
+      "notification-service": {
+        "Count": 50,
+        "LogSeverity": {
+          "FATAL": 50
+        },
+        "Severity": "CRITICAL",
+        "StartTime": "2026-10-01T03:09:48Z",
+        "LastTime": "2026-10-06T15:21:37Z"
+      },
+      "order-service": {
+        "Count": 63,
+        "LogSeverity": {
+          "FATAL": 63
+        },
+        "Severity": "CRITICAL",
+        "StartTime": "2026-10-01T01:50:59Z",
+        "LastTime": "2026-10-06T17:48:56Z"
+      },
+      "payment-service": {
+        "Count": 49,
+        "LogSeverity": {
+          "FATAL": 49
+        },
+        "Severity": "CRITICAL",
+        "StartTime": "2026-10-01T04:39:20Z",
+        "LastTime": "2026-10-06T14:58:35Z"
+      },
+      "user-service": {
+        "Count": 57,
+        "LogSeverity": {
+          "FATAL": 57
+        },
+        "Severity": "CRITICAL",
+        "StartTime": "2026-10-01T02:19:15Z",
+        "LastTime": "2026-10-06T17:10:16Z"
+      }
     },
     "DB_POOL_THRESHOLD": {
-      "Count": 272,
-      "LogSeverity": {
-        "WARN": 272
+      "auth-service": {
+        "Count": 49,
+        "LogSeverity": {
+          "WARN": 49
+        },
+        "Severity": "MEDIUM",
+        "StartTime": "2026-10-01T00:04:53Z",
+        "LastTime": "2026-10-06T18:36:10Z"
       },
-      "Severity": "MEDIUM",
-      "StartTime": "2026-10-01T00:04:53Z",
-      "LastTime": "2026-10-06T18:36:10Z"
+      "notification-service": {
+        "Count": 55,
+        "LogSeverity": {
+          "WARN": 55
+        },
+        "Severity": "MEDIUM",
+        "StartTime": "2026-10-01T02:01:00Z",
+        "LastTime": "2026-10-06T13:00:10Z"
+      },
+      "order-service": {
+        "Count": 61,
+        "LogSeverity": {
+          "WARN": 61
+        },
+        "Severity": "MEDIUM",
+        "StartTime": "2026-10-01T02:41:19Z",
+        "LastTime": "2026-10-06T10:15:24Z"
+      },
+      "payment-service": {
+        "Count": 51,
+        "LogSeverity": {
+          "WARN": 51
+        },
+        "Severity": "MEDIUM",
+        "StartTime": "2026-10-01T05:14:40Z",
+        "LastTime": "2026-10-06T17:04:12Z"
+      },
+      "user-service": {
+        "Count": 56,
+        "LogSeverity": {
+          "WARN": 56
+        },
+        "Severity": "MEDIUM",
+        "StartTime": "2026-10-01T04:54:31Z",
+        "LastTime": "2026-10-06T18:06:14Z"
+      }
     },
     "DEPRECATED_API_USAGE": {
-      "Count": 260,
-      "LogSeverity": {
-        "WARN": 260
+      "auth-service": {
+        "Count": 50,
+        "LogSeverity": {
+          "WARN": 50
+        },
+        "Severity": "LOW",
+        "StartTime": "2026-10-01T10:28:29Z",
+        "LastTime": "2026-10-06T15:44:24Z"
       },
-      "Severity": "LOW",
-      "StartTime": "2026-10-01T00:34:33Z",
-      "LastTime": "2026-10-06T17:29:45Z"
+      "notification-service": {
+        "Count": 66,
+        "LogSeverity": {
+          "WARN": 66
+        },
+        "Severity": "LOW",
+        "StartTime": "2026-10-01T00:34:33Z",
+        "LastTime": "2026-10-06T17:16:34Z"
+      },
+      "order-service": {
+        "Count": 46,
+        "LogSeverity": {
+          "WARN": 46
+        },
+        "Severity": "LOW",
+        "StartTime": "2026-10-01T00:55:55Z",
+        "LastTime": "2026-10-06T16:20:58Z"
+      },
+      "payment-service": {
+        "Count": 46,
+        "LogSeverity": {
+          "WARN": 46
+        },
+        "Severity": "LOW",
+        "StartTime": "2026-10-01T01:43:15Z",
+        "LastTime": "2026-10-06T17:29:45Z"
+      },
+      "user-service": {
+        "Count": 52,
+        "LogSeverity": {
+          "WARN": 52
+        },
+        "Severity": "LOW",
+        "StartTime": "2026-10-01T01:56:54Z",
+        "LastTime": "2026-10-06T16:25:51Z"
+      }
     },
     "HIGH_MEMORY_USAGE": {
-      "Count": 298,
-      "LogSeverity": {
-        "WARN": 298
+      "auth-service": {
+        "Count": 50,
+        "LogSeverity": {
+          "WARN": 50
+        },
+        "Severity": "MEDIUM",
+        "StartTime": "2026-10-01T00:11:31Z",
+        "LastTime": "2026-10-06T14:32:39Z"
       },
-      "Severity": "MEDIUM",
-      "StartTime": "2026-10-01T00:06:02Z",
-      "LastTime": "2026-10-06T18:04:30Z"
+      "notification-service": {
+        "Count": 56,
+        "LogSeverity": {
+          "WARN": 56
+        },
+        "Severity": "MEDIUM",
+        "StartTime": "2026-10-01T04:39:14Z",
+        "LastTime": "2026-10-06T18:04:30Z"
+      },
+      "order-service": {
+        "Count": 46,
+        "LogSeverity": {
+          "WARN": 46
+        },
+        "Severity": "MEDIUM",
+        "StartTime": "2026-10-01T16:53:06Z",
+        "LastTime": "2026-10-06T17:14:56Z"
+      },
+      "payment-service": {
+        "Count": 80,
+        "LogSeverity": {
+          "WARN": 80
+        },
+        "Severity": "MEDIUM",
+        "StartTime": "2026-10-01T00:06:02Z",
+        "LastTime": "2026-10-06T17:08:29Z"
+      },
+      "user-service": {
+        "Count": 66,
+        "LogSeverity": {
+          "WARN": 66
+        },
+        "Severity": "MEDIUM",
+        "StartTime": "2026-10-01T02:39:52Z",
+        "LastTime": "2026-10-06T17:48:06Z"
+      }
     },
     "NULL_POINTER_EXCEPTION": {
-      "Count": 175,
-      "LogSeverity": {
-        "ERROR": 175
+      "auth-service": {
+        "Count": 52,
+        "LogSeverity": {
+          "ERROR": 52
+        },
+        "Severity": "HIGH",
+        "StartTime": "2026-10-01T04:27:37Z",
+        "LastTime": "2026-10-06T17:01:53Z"
       },
-      "Severity": "HIGH",
-      "StartTime": "2026-10-01T00:21:46Z",
-      "LastTime": "2026-10-06T17:01:53Z"
+      "notification-service": {
+        "Count": 39,
+        "LogSeverity": {
+          "ERROR": 39
+        },
+        "Severity": "HIGH",
+        "StartTime": "2026-10-01T00:44:11Z",
+        "LastTime": "2026-10-06T12:34:59Z"
+      },
+      "order-service": {
+        "Count": 37,
+        "LogSeverity": {
+          "ERROR": 37
+        },
+        "Severity": "HIGH",
+        "StartTime": "2026-10-01T00:21:46Z",
+        "LastTime": "2026-10-06T14:57:57Z"
+      },
+      "user-service": {
+        "Count": 47,
+        "LogSeverity": {
+          "ERROR": 47
+        },
+        "Severity": "HIGH",
+        "StartTime": "2026-10-01T04:47:53Z",
+        "LastTime": "2026-10-06T12:59:17Z"
+      }
     },
     "PAYMENT_GATEWAY_502": {
-      "Count": 141,
-      "LogSeverity": {
-        "ERROR": 141
+      "auth-service": {
+        "Count": 30,
+        "LogSeverity": {
+          "ERROR": 30
+        },
+        "Severity": "HIGH",
+        "StartTime": "2026-10-01T02:15:44Z",
+        "LastTime": "2026-10-06T15:42:34Z"
       },
-      "Severity": "HIGH",
-      "StartTime": "2026-10-01T00:24:09Z",
-      "LastTime": "2026-10-06T17:59:02Z"
+      "notification-service": {
+        "Count": 26,
+        "LogSeverity": {
+          "ERROR": 26
+        },
+        "Severity": "HIGH",
+        "StartTime": "2026-10-01T08:49:29Z",
+        "LastTime": "2026-10-06T17:59:02Z"
+      },
+      "order-service": {
+        "Count": 41,
+        "LogSeverity": {
+          "ERROR": 41
+        },
+        "Severity": "HIGH",
+        "StartTime": "2026-10-01T00:24:09Z",
+        "LastTime": "2026-10-06T12:15:01Z"
+      },
+      "user-service": {
+        "Count": 44,
+        "LogSeverity": {
+          "ERROR": 44
+        },
+        "Severity": "HIGH",
+        "StartTime": "2026-10-01T01:00:07Z",
+        "LastTime": "2026-10-06T16:57:56Z"
+      }
     },
     "PAYMENT_GATEWAY_TIMEOUT": {
-      "Count": 163,
-      "LogSeverity": {
-        "ERROR": 163
-      },
-      "Severity": "HIGH",
-      "StartTime": "2026-10-01T00:24:58Z",
-      "LastTime": "2026-10-06T17:19:29Z"
+      "payment-service": {
+        "Count": 163,
+        "LogSeverity": {
+          "ERROR": 163
+        },
+        "Severity": "HIGH",
+        "StartTime": "2026-10-01T00:24:58Z",
+        "LastTime": "2026-10-06T17:19:29Z"
+      }
     },
     "RATE_LIMIT_WARNING": {
-      "Count": 276,
-      "LogSeverity": {
-        "WARN": 276
+      "auth-service": {
+        "Count": 58,
+        "LogSeverity": {
+          "WARN": 58
+        },
+        "Severity": "MEDIUM",
+        "StartTime": "2026-10-01T01:11:46Z",
+        "LastTime": "2026-10-06T06:01:29Z"
       },
-      "Severity": "MEDIUM",
-      "StartTime": "2026-10-01T00:20:21Z",
-      "LastTime": "2026-10-06T17:26:24Z"
+      "notification-service": {
+        "Count": 55,
+        "LogSeverity": {
+          "WARN": 55
+        },
+        "Severity": "MEDIUM",
+        "StartTime": "2026-10-01T00:20:21Z",
+        "LastTime": "2026-10-06T17:26:24Z"
+      },
+      "order-service": {
+        "Count": 57,
+        "LogSeverity": {
+          "WARN": 57
+        },
+        "Severity": "MEDIUM",
+        "StartTime": "2026-10-01T00:45:45Z",
+        "LastTime": "2026-10-06T16:36:15Z"
+      },
+      "payment-service": {
+        "Count": 50,
+        "LogSeverity": {
+          "WARN": 50
+        },
+        "Severity": "MEDIUM",
+        "StartTime": "2026-10-01T02:12:08Z",
+        "LastTime": "2026-10-06T15:36:41Z"
+      },
+      "user-service": {
+        "Count": 56,
+        "LogSeverity": {
+          "WARN": 56
+        },
+        "Severity": "MEDIUM",
+        "StartTime": "2026-10-01T05:38:32Z",
+        "LastTime": "2026-10-06T17:12:14Z"
+      }
     },
     "SQL_SYNTAX_ERROR": {
-      "Count": 147,
-      "LogSeverity": {
-        "ERROR": 147
+      "auth-service": {
+        "Count": 33,
+        "LogSeverity": {
+          "ERROR": 33
+        },
+        "Severity": "HIGH",
+        "StartTime": "2026-10-01T01:52:05Z",
+        "LastTime": "2026-10-06T14:00:53Z"
       },
-      "Severity": "HIGH",
-      "StartTime": "2026-10-01T01:52:05Z",
-      "LastTime": "2026-10-06T14:47:58Z"
+      "notification-service": {
+        "Count": 39,
+        "LogSeverity": {
+          "ERROR": 39
+        },
+        "Severity": "HIGH",
+        "StartTime": "2026-10-01T12:42:39Z",
+        "LastTime": "2026-10-06T10:48:52Z"
+      },
+      "order-service": {
+        "Count": 39,
+        "LogSeverity": {
+          "ERROR": 39
+        },
+        "Severity": "HIGH",
+        "StartTime": "2026-10-01T03:29:21Z",
+        "LastTime": "2026-10-06T13:01:59Z"
+      },
+      "user-service": {
+        "Count": 36,
+        "LogSeverity": {
+          "ERROR": 36
+        },
+        "Severity": "HIGH",
+        "StartTime": "2026-10-01T06:08:24Z",
+        "LastTime": "2026-10-06T14:47:58Z"
+      }
     }
   }
 }
