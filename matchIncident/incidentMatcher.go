@@ -1,22 +1,24 @@
 package matchrule
 
 import (
-	"ghostops/shared"
 	"ghostops/keyword"
+	"ghostops/shared"
 )
 
 func IncidentMatcher(line shared.Line) shared.Incident {
-	message := line.Message
-	messageKeywords := keyword.KeywordFinder(message)
-	for _, Incident := range shared.Incidents {
-		count := make(map[string]bool)
-		for _, message := range messageKeywords {
-			if Incident.Keywords[message] {
-				count[message] = true
+	messageKeywords := keyword.KeywordFinder(line.Message)
+	for _, incident := range shared.Incidents {
+		if shared.SeverityRank(line.Severity) < shared.SeverityRank(incident.MinLogSeverity) {
+			continue
+		}
+		count := 0
+		for word := range incident.Keywords {
+			if messageKeywords[word] {
+				count++
 			}
 		}
-		if len(count) == len(Incident.Keywords) {
-			return Incident
+		if count == len(incident.Keywords) {
+			return incident
 		}
 	}
 	return shared.Incident{}

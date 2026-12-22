@@ -1,51 +1,69 @@
-با زدن دستور go run main.go sample.log -o output.json در روت پروژه میتونید رانش کنید  
-  
-بخوام فلو کل کاری که انجام دادم رو توضیح بدم اینطوریه:
-ما یه فایل اصلی داریم که main است که اول کامند های ترمینال رو میخونه تا مسیر لاگ ورودی و مسیر فایل جیسون (اگه داده بشه) رو متوجه بشه که در اینجا ارور هندلینگ هم انجام شده تا اگه کامند اشتباه بود یا موارد دیگه هندل بشه  
-بعد تابع ReadFile از پکیج read صدا زده میشه (پروژه کامل به صورت پکیج بندی شده است) که میره فایل رو خط به خط میخونه (چون حجم فایل زیاده و یه دفعه خوندنش کار اشتباهیه) و مشخصات و خلاصه سازی مربوطه برای خروجی دادن
-رو بدست میاره. بعدش که نتایج بدست اومد تابع HumanRead از پکیج humanread صدا زده میشه که نتایج رو به صورت خوانا و قابل خوندن برای انسان(برعکس مدلی که در فایل جیسون نوشته میشه) در ترمینال مینویسه که نکته خاصی نداره و مشخصه  
-بعد تابع WriteJson از پکیج writejson صدا زده میشه تا در فایل جیسون داده شده نتایج رو وارد کنه که اونم نکته خاصی نداره و از نتایجی که در بقیه پروژه بدست اومده فقط استفاده میکنه  
-<img width="1554" height="626" alt="image" src="https://github.com/user-attachments/assets/993a501c-8332-4634-b758-d44d47bd1d6f" />
-محتوای فایل جیسون هم در پروژه موجود است و قابل مشاهده است  
-  
-وارد پکیج اصلیمون یعنی read بشیم:  
-که تابع ReadFile مسیر فایل لاگ ورودی رو میگیره و نتایج رو بعد خوندن هر خط آپدیت میکنه. بعد از خوندن فایل و هندل کردن ارورش، در خط:  
-shared.KeyWords = keyword.MakeTotalKeywords(shared.Rules)  
-ما داریم کلیدواژه ها رو میسازیم که برای پیدا کردن incident ها استفاده میشه ولی اینجا ساخته شده چون انگار برای هر فایل کلیدواژه هاشو داریم پیدا میکنیم و در تابع ReadFile این کار رو انجام دادم که دقیق تر جلوتر توضیح میدم  
-در این فایل اینترفیسی به نام LineAnalyzer تعریف شده که فقط تابع Analyze رو داره. این کار رو کردم که read فقط بدونه یک قابلیت به نام تحلیل کردن هر خط وجود داره، نه اینکه بدونه چه نوع ساختاری این کار رو انجام می‌ ده یا چطوری کار میکنه. فقط بدونه همچین چیزی هست و ازش استفاده کنه و هر خط رو تحلیل کنه. که متغیری از این نوع که یعنی از نوع این اینترفیس هست و تابع آنالیز رو ستیسفای میکنه به تابع ReadFile پاس داده میشه تا ازش استفاده کنه. در فایل main قبل از صدا زدن تابع ReadFile، متغیر stats با تابع NewStats از پکیج analyze ساخته شده که از نوع آدرس ریترن میکنه چون ما در طول پروژه مدام این stats رو محتواش رو آپدیت میکنیم و میخوایم نتایج اصلی آپدیت شن در کل پروژه نه کپی ازشون  
-حالا چون تابع analyze برای *Stats در پکیج analyze پیاده سازی شده (که جلوتر توضیح میدم) یعنی *Stats تابع آنالیز رو ستیسفای میکنه و میشه از نوع اینترفیس LineAnalyzer و میتونه به تابع ReadFile پاس داده بشه. (متغیر stats متغیری هست که نتایج رو برای ما نگه میداره و بعد تحلیل هر خط لاگ آپدیت میشه)  
+# GhostOps
 
-ادامه پکیج read رو بررسی کنیم میبینیم که خط به خط میخونه و برای هر خط تابع Analyze رو روی analyze ای که پارامتر تابع هست صدا میزنه تا stats (که در فایل main به عنوان پارامتر پاس دادیم) خودش رو بعد دیدن این خط آپدیت کنه و نتایج به روز بشن.  
-  
-وارد پکیج analyze میشیم که کل نتایج رو برای ما بدست میاره (در اصل با هر خطی خوندیم و بهش میدیم نتایج رو آپدیت میکنه):  
-نتایجی که نگه میداریم به عنوان استراکتی با اسم Stats هست که این فیلد ها رو داره:  
-````
-```
-type Stats struct{
-	ValidLinesCount int
-	InvalidLinesCount int
-	InvalidFieldCount map[string]int 
-	SeverityCounts map[string]int
-	ServiceCounts map[string]int
-	IncidentStats map[string]shared.IncidentStat
-}
-```
-````
-فیلد اول تعداد خطوط ولید رو میشماره - فیلد دوم تعداد خطوط غیر ولید - فیلد سوم میره میبینه از بین خطوط غیر ولید چند تا Timestamp غیرمعتبر داشتند چند تا Severity نامعتبر چند تا Service نامعتبر و چند تا Message نامعتبر که یک خط شاید چند فیلد نامعتبر داشت SeverityCounts هم میگه هر شدت چند بار دیده شده و ServiceCounts میگه هر سرویس چند بار دیده شده. IncidentStats هم مربوط به نتایج incident هاست که بعدا میگم  
-در مورد تابع NewStats توضیح دادم که نکته مهمش اینه آدرس برمیگردونه که دلیلش رو بالا تر گفتم  
-میرسیم به تابع اصلی یعنی Analyze:  
-اول کار تابع Parser از پکیج parser رو صدا میزنه که shared.Line و []bool برمیگردونه که []bool برای اینه بگه کدوم فیلد های TimestampوSeverityوServiceوMessage نامعتبر بودن که برای هر کدوم تابعی نوشته شده که در همین فایل است  
-متغیر shared.Line هم استراکتیست که در پکیج shared تعریف شده (این پکیج رو ساختم تا تایپ ها و متغیر هایی که در طی پروژه توسط فایل های مختلف استفاده میشن این تو قرار بگیرن تا ازشون بشه استفاده کرد) که این استراکت همون 4 فیلدی رو داره که قبل تر گفتیم  
-پس پارسر کلیتش این شد میره خط رو ولیدیت میکنه و فیلد های خط هم بدست میاره تا بعدا بررسی بشه و در نتایج استفاده بشه  
-ادامه تابع آنالیز رو بررسی کنیم. اگه حتی یک فیلد نامعتبر بود خط رو نامعتبر میگیم و در نتایج اعداد رو آپدیت میکنیم. میرسیم به خط صدا زدن تابع IncidentMatcher از پکیج matchIncident که ایونتی که بدست آوردیم رو میگیره و به ما میگه این ایونت میتونه برای کدوم incident باشه
-یا اصا incident نباشه.  
-در فایل shared که قبل تر توضیح دادم ما تایپ Incident رو داریم که استراکتیست که incident رو تعریف میکنه که اسمی داره و شدتی و کلیدواژه هایی که اگه در خطی باشن نشون میدن که اون خط از این incident است.  
-که پایین تر اومدیم لیستی از incident ها به صورت دستی تعریف کردیم که مثلا اگه این کلید واژه ها در خط بود یعنی از نوع این Incident است. حالا پایین همین فایل متغیر KeyWords رو داریم که میشه کل کلماتی که برای مهم هستنند و کلیدواژه هستند  
-که از ترکیب کلیدواژه های incident ها بدست میاد که این متغیر همونی است که اول تابع readFile ساخته بودیم. پس ایده ای که من زدم اینه که میرم از خط که خوندیم کلیدواژه ها رو بدست میارم اگه کلیدواژه های خط با کلیدواژه هایی از incident ای برابر بود  
-میگه از نوع اون incident است که این کار ها در تابع IncidentMatcher از پکیج matchIncident انجام شده است. که ممکنه کلیدواژه های هر خط لاگ با چند incident برابری بکنه ولی من incident ها رو به ترتیب اولویت چیدم و با اولین که برابری کنه همون انتخاب میشه و بحث همپوشانی که گفته شده بود هندل شده  
-پس در تابع آنالیز فهمیدیم که incident مربوطه هم بدست آوردیم. حالا باید بریم نتایج مربوط به incident ها رو آپدیت کنیم که کد های پایین تر دقیقا همین کارو میکنن و IncidentStats رو آپدیت میکنن که میگه هر incident در چند خط تکرار شده شدتی که ما براش تعریف کردیم چقدره. شدتی که در لاگ ها دیده شده براش چقدره(که رفتم شدت های موجود برای این Incident رو شمردم و اونی که بیشتر بود رو انتخاب کردم). و اولین بار و اخرین زمانی که این Incident رخ داده کی بوده  
-کل هم به صورت deterministic هست همونطور که خواسته شده بود و با ران های متفاوت باز همون نتایج بدست میان  
-  
-من همینطور برای اینکه نتابجی که بدست میان درست باشن یه تست نوشتم که میاد فیلد هایی که مکمل هم هستند رو تعدادشون رو جمع میزنه و انتظار داره که بشه کل تعداد خطوط لاگ. مثلا یکیشون میشه این که تعداد خطوط ولید + تعداد خطوط اینولید باید بشه کل خطوطی که در لاگ بود و حالا چک کردن موارد دیگع که در فایل main_test.go قابل مشاهده است  
-<img width="1255" height="392" alt="image" src="https://github.com/user-attachments/assets/d4d4c418-a8f0-4055-ba23-2f010b7b3adc" />
+GhostOps is a Go command-line tool for analyzing application log files. It reads logs line by line, counts entries by severity and service, and groups incidents detected by predefined rules. It prints a terminal report and can also export the results as JSON.
 
+## Quick start
+
+Requires Go 1.23 or later.
+
+```sh
+git clone https://github.com/samanskh/ghostops.git
+cd ghostops
+go run . sample.log
+go run . sample.log -o report.json
+```
+
+To build a binary, run `go build .` from the repository root.
+
+```text
+Usage: ghostops <log-file> [-o <report.json>]
+```
+
+The report is always printed on a successful run. Use `-o` to also write JSON to a file. Invalid usage exits with code 2. File and reporting failures exit with code 1.
+
+## Example output
+
+The included [sample log](sample.log) contains 6,000 lines. This excerpt shows the line totals and one incident group from the terminal report.
+
+```text
+Valid lines: 5532
+Malformed lines: 468
+```
+
+```text
+  DB_POOL_EXHAUSTED | auth-service | CRITICAL | entries: 52 | most common: FATAL
+    2026-10-01T00:52:07Z to 2026-10-06T18:49:45Z
+```
+
+See the [full example JSON report](output.json). Its `IncidentStats` object is keyed by incident type and then by service.
+
+## Input format
+
+Each line starts with an RFC 3339 timestamp, a severity, and a service name, separated by spaces. The remainder of the line is the message.
+
+```text
+2026-10-02T12:20:47Z FATAL user-service Database connection pool exhausted and crashed system
+```
+
+- Supported levels are `INFO`, `WARN`, `ERROR`, and `FATAL`. The parser also accepts wrapped levels such as `**ERROR**` and reports them as their plain equivalents.
+- Service names start with a lowercase letter, contain lowercase letters, digits, or hyphens, and end in `-service`. Messages must contain non-whitespace text.
+- Malformed lines are counted and skipped. A line with multiple invalid fields increments each relevant field count.
+
+## Incident detection
+
+Each [rule](shared/shared.go) defines a minimum log level and a set of keywords. For example, a line at `ERROR` or `FATAL` matches `DB_POOL_EXHAUSTED` when its message contains the words `database`, `connection`, `pool`, and `exhausted`. Matching is case-insensitive, and punctuation such as commas or periods separates words. The first matching rule in the rule list wins.
+
+Each incident group includes the rule's severity, the count of matching entries, the breakdown by log level, and the earliest and latest timestamps in UTC. If two log levels tie for most common in the terminal report, the higher level wins.
+
+## Design and testing
+
+The `read` package scans the file and passes each line to a `LineAnalyzer`. The `parser` validates the line, `analyze` updates the counters and incident groups, and the reporting packages render the result. GhostOps uses the Go standard library.
+
+The scanner reads the file in one pass and keeps aggregate counts for services and incident groups in memory. The scanner buffer is capped at 10 MiB. A line that exceeds the scanner's limit stops the run with a read error.
+
+```sh
+go test ./...
+go vet ./...
+```
+
+Originally built as a Go bootcamp project.

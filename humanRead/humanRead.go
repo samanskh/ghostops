@@ -3,49 +3,58 @@ package humanread
 import (
 	"fmt"
 	"ghostops/analyze"
+	"ghostops/shared"
+	"io"
+	"maps"
+	"slices"
+	"strings"
+	"time"
 )
 
-func maxLogSeverity(LogSeverity any) string{
-	switch logsever := LogSeverity.(type) {
-	case string:
-		return logsever
-	case map[string]int:
-		var maxKey string
-		var maxValue int
-		for key,val := range logsever{
-			if val > maxValue{
-				maxKey = key
-				maxValue = val
-			}
+func mostCommonSeverity(counts map[string]int) string {
+	var maxKey string
+	var maxCount int
+	for severity, count := range counts {
+		if count > maxCount || (count == maxCount && shared.SeverityRank(severity) > shared.SeverityRank(maxKey)) {
+			maxKey = severity
+			maxCount = count
 		}
-		return maxKey
 	}
-	return LogSeverity.(string)
+	return maxKey
 }
 
-
-func HumanRead(stats analyze.Stats){
-	fmt.Printf("there were %d valid lines \n",stats.ValidLinesCount)
-	fmt.Printf("there were %d invalid lines \n",stats.InvalidLinesCount)
-	if stats.InvalidLinesCount != 0{
-		fmt.Printf("%d lines had invalid timestamp field \n",stats.InvalidFieldCount["timestamp"])
-		fmt.Printf("%d lines had invalid severity field \n",stats.InvalidFieldCount["severity"])
-		fmt.Printf("%d lines had invalid service field \n",stats.InvalidFieldCount["service"])
-		fmt.Printf("%d lines had invalid message field \n",stats.InvalidFieldCount["message"])
-	}
-	fmt.Println("======= severity stats =======")
-	for key,value := range stats.SeverityCounts{
-		fmt.Printf("there were %d lines with %v severity \n",value,key)
+func HumanRead(w io.Writer, stats analyze.Stats) error {
+	var report strings.Builder
+	fmt.Fprintf(&report, "Valid lines: %d\nMalformed lines: %d\n", stats.ValidLinesCount, stats.InvalidLinesCount)
+	if stats.InvalidLinesCount != 0 {
+		for _, field := range [...]string{"timestamp", "severity", "service", "message"} {
+			fmt.Fprintf(&report, "  Invalid %s: %d\n", field, stats.InvalidFieldCount[field])
+		}
 	}
 
-	fmt.Println("======= service stats =======")
-	for key,value := range stats.ServiceCounts{
-		fmt.Printf("there were %d lines with %v service \n",value,key[:len(key) - 8]) // to remove -service at the end of each service
+	fmt.Fprintln(&report, "\nSeverity counts")
+	for _, severity := range [...]string{"INFO", "WARN", "ERROR", "FATAL"} {
+		fmt.Fprintf(&report, "  %s: %d\n", severity, stats.SeverityCounts[severity])
 	}
 
-	fmt.Println("======= incident stats =======")
-	for key,value := range stats.IncidentStats{
-		fmt.Printf("incident %v happend with %v severity with %v log severity %d times (first happened at %v last happened at %v) \n",key,value.Severity,maxLogSeverity(value.LogSeverity),value.Count,value.StartTime.String()[:19],value.LastTime.String()[:19])
+	fmt.Fprintln(&report, "\nService counts")
+	for _, service := range slices.Sorted(maps.Keys(stats.ServiceCounts)) {
+		fmt.Fprintf(&report, "  %s: %d\n", service, stats.ServiceCounts[service])
 	}
 
+	fmt.Fprintln(&report, "\nIncidents")
+	if len(stats.IncidentStats) == 0 {
+		fmt.Fprintln(&report, "  None")
+	}
+	for _, incident := range slices.Sorted(maps.Keys(stats.IncidentStats)) {
+		services := stats.IncidentStats[incident]
+		for _, service := range slices.Sorted(maps.Keys(services)) {
+			stat := services[service]
+			fmt.Fprintf(&report, "  %s | %s | %s | entries: %d | most common: %s\n",
+				incident, service, stat.Severity, stat.Count, mostCommonSeverity(stat.LogSeverity))
+			fmt.Fprintf(&report, "    %s to %s\n", stat.StartTime.Format(time.RFC3339Nano), stat.LastTime.Format(time.RFC3339Nano))
+		}
+	}
+	_, err := io.WriteString(w, report.String())
+	return err
 }
